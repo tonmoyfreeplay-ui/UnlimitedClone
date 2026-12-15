@@ -21,7 +21,6 @@ jobs:
             echo "ERROR: No .zip file found in repo!"
             exit 1
           fi
-          echo "Unzipping $ZIP_FILE ..."
           mkdir -p ./extracted
           unzip -o -q "$ZIP_FILE" -d ./extracted
           GRADLEW_PATH=$(find ./extracted -maxdepth 3 -name "gradlew" | head -n 1)
@@ -37,11 +36,10 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Accept Android SDK licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+      - name: Accept Android SDK licenses & install SDK/NDK
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;29.0.13846066"
 
       - name: Build Debug APK
         run: |
