@@ -44,6 +44,7 @@ jobs:
       - name: Build Debug APK
         run: |
           cd "$PROJECT_DIR"
+          sed -i 's/\r$//' ./gradlew
           chmod +x ./gradlew
           ./gradlew :app:assembleDebug
 
